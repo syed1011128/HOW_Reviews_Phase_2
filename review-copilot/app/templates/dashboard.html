@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · {{ app_name }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Welcome{% if user.name %}, {{ user.name }}{% endif %}</h1>
+  <p class="muted">{{ user.email }} <span class="badge">{{ user.plan|upper }}</span></p>
+</section>
+<section class="card">
+  <h2>Ki ashchhe</h2>
+  <p class="muted">Shop add kora ar comment/chat upload kora porer phase-e ashbe. Ekhon shudhu login/logout kaj korche.</p>
+</section>
+{% endblock %}

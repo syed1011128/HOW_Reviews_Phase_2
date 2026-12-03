@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Register · {{ app_name }}{% endblock %}
+{% block content %}
+<section class="card auth-card">
+  <h1>Account kholo</h1>
+  <p class="muted">Free plan-e {{ free_reviews_per_month }} review/month analyze korte parbe.</p>
+  {% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" action="/register" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label><span>Naam <span class="optional">(optional)</span></span>
+      <input type="text" name="name" value="{{ name or '' }}" autocomplete="name" maxlength="120">
+    </label>
+    <label><span>Email</span>
+      <input type="email" name="email" value="{{ email or '' }}" autocomplete="email" required>
+    </label>
+    <label><span>Password</span>
+      <input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+      <span class="hint">Kom pokkhe 8 character.</span>
+    </label>
+    <button type="submit" class="btn btn-primary">Register</button>
+  </form>
+  <p class="muted center">Already account ache? <a href="/login">Login koro</a></p>
+</section>
+{% endblock %}
